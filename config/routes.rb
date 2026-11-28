@@ -13,7 +13,8 @@ Rails.application.routes.draw do
   root "lists#index"
 
   resources :lists, only: [ :index, :new, :create, :show ] do
-    resources :bookmarks, only: [ :new, :create ]
+    resources :bookmarks, only: [ :create ]
+    resources :reviews, only: [ :create ]
   end
   resources :bookmarks, only: [ :destroy ]
 end

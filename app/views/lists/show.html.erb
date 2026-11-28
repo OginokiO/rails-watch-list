@@ -34,5 +34,35 @@
   <p>No movies in this list yet.</p>
 <% end %>
 
-<%= link_to "Add a Movie", new_list_bookmark_path(@list), class: "btn btn-primary mb-3" %>
-<%= link_to "Back to Lists", lists_path, class: "btn btn-secondary" %>
+<h2>Add a movie to this list</h2>
+
+<%= simple_form_for [@list, @bookmark] do |f| %>
+  <%= f.association :movie, label: "Movie", prompt: "Select a movie", required: true %>
+  <%= f.input :comment, label: "Comment", hint: "Add a note about this movie (min 6 characters)", required: true %>
+  <%= f.button :submit, "Add to List", class: "btn btn-primary" %>
+<% end %>
+
+<hr>
+
+<h2>Reviews</h2>
+
+<% if @list.reviews.any? %>
+  <ul class="list-group mb-3">
+    <% @list.reviews.each do |review| %>
+      <li class="list-group-item">
+        <%= review.content %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No reviews yet.</p>
+<% end %>
+
+<h3>Leave a review</h3>
+
+<%= simple_form_for [@list, @review] do |f| %>
+  <%= f.input :content, label: "Your review", as: :text, required: true %>
+  <%= f.button :submit, "Post review", class: "btn btn-primary" %>
+<% end %>
+
+<%= link_to "Back to Lists", lists_path, class: "btn btn-secondary mt-3" %>
