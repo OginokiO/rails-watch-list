@@ -58,5 +58,15 @@ group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
 end
-gem 'rspec-rails', group: [ :test ]
-gem 'rails-controller-testing', group: [ :test ]
+
+group :test do
+  gem "rspec-rails"
+  gem "rails-controller-testing"
+end
+
+gem "sprockets-rails"
+gem "autoprefixer-rails"
+gem "bootstrap", "~> 5.3"
+gem "font-awesome-sass", "~> 6.1"
+gem "simple_form"
+gem "sassc-rails"
