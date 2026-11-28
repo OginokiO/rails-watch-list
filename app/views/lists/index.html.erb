@@ -1,0 +1,22 @@
+<h1>My Watch Lists</h1>
+
+<%= link_to "New List", new_list_path, class: "btn btn-primary mb-3" %>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Movies</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @lists.each do |list| %>
+      <tr>
+        <td><%= link_to list.name, list_path(list) %></td>
+        <td><%= list.movies.count %></td>
+        <td><%= link_to "See Details", list_path(list), class: "btn btn-sm btn-outline-primary" %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

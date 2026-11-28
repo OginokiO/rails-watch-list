@@ -1,0 +1,9 @@
+<h1>Add Movie to <%= @list.name %></h1>
+
+<%= simple_form_for [@list, @bookmark] do |f| %>
+  <%= f.association :movie, label: "Movie", prompt: "Select a movie", required: true %>
+  <%= f.input :comment, label: "Comment", hint: "Add a note about this movie (min 6 characters)", required: true %>
+  <%= f.button :submit, "Add to List", class: "btn btn-primary" %>
+<% end %>
+
+<%= link_to "Back to #{@list.name}", list_path(@list), class: "btn btn-secondary" %>
