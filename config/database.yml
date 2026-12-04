@@ -13,6 +13,5 @@ test:
 
 production:
   <<: *default
-  database: rails_watch_list_production
-  username: rails_watch_list
-  password: <%= ENV["RAILS_WATCH_LIST_DATABASE_PASSWORD"] %>
+  # Heroku (and most PaaS) provide the whole connection in DATABASE_URL.
+  url: <%= ENV["DATABASE_URL"] %>

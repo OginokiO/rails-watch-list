@@ -12,5 +12,6 @@ test:
   <<: *default
 
 production:
-  database: cache
+  # No `database:` here: production uses the in-process memory store
+  # (see config/environments/production.rb), so no `cache` database is needed.
   <<: *default

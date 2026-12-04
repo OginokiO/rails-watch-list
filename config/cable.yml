@@ -9,11 +9,8 @@ test:
   adapter: test
 
 production:
-  adapter: solid_cable
-  connects_to:
-    database:
-      writing: cable
-  polling_interval: 0.1.seconds
-  message_retention: 1.day
-  writer_batch_size: 4
-  writer_batch_delay: 0.001.seconds
+  # In-process adapter: puma runs in single mode here (one process), so this is
+  # enough and avoids needing a second database for solid_cable.
+  # If you ever run several dynos/workers, use solid_cable (with a `cable`
+  # database in database.yml) or the redis adapter instead.
+  adapter: async
